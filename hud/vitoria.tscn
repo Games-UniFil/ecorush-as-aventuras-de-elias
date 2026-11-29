@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://hud/vitoria.gd" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/background.png" id="2"]
+[ext_resource type="AudioStream" path="res://Sounds/Vitoria.mp3" id="3"]
+
+[node name="Vitoria" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="Paisagem" type="TextureRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Sombra" type="ColorRect" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.025, 0.09, 0.08, 0.82)
+
+[node name="Centro" type="CenterContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Mensagem" type="VBoxContainer" parent="Centro"]
+theme_override_constants/separation = 18
+
+[node name="Titulo" type="Label" parent="Centro/Mensagem"]
+theme_override_font_sizes/font_size = 48
+theme_override_colors/font_color = Color(1, 0.86, 0.4, 1)
+text = "Vitória!"
+horizontal_alignment = 1
+
+[node name="Resumo" type="Label" parent="Centro/Mensagem"]
+text = "Graças a Elias, a cidade está limpa outra vez."
+horizontal_alignment = 1
+
+[node name="Menu" type="Button" parent="Centro/Mensagem"]
+unique_name_in_owner = true
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(180, 44)
+text = "Voltar ao menu"
+
+[node name="SomVitoria" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3")
+autoplay = true
+
+[connection signal="pressed" from="Centro/Mensagem/Menu" to="." method="_voltar_ao_menu"]

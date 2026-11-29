@@ -138,8 +138,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	if falando:
-		_avancar_dialogo()
 		get_viewport().set_input_as_handled()
+		_avancar_dialogo()
 	elif player_proximo:
 		iniciar_dialogo()
 		get_viewport().set_input_as_handled()
@@ -365,6 +365,10 @@ func encerrar_dialogo() -> void:
 	HUD.esconder_dialogo()
 	HUD.set_dialogo_ativo(false)
 
+	if _missao_finalizada:
+		get_tree().change_scene_to_file("res://hud/vitoria.tscn")
+		return
+
 	if _dialogo_eh_missao:
 		missao_entregue = true
 
@@ -378,6 +382,16 @@ func encerrar_dialogo() -> void:
 
 	if is_instance_valid(label_interacao):
 		label_interacao.visible = player_proximo
+
+
+func material_da_missao() -> String:
+	if not missao_entregue or _missao_finalizada:
+		return ""
+	return TIPOS_PROGRESSAO[_indice_poder_atual]
+
+
+func missao_finalizada() -> bool:
+	return _missao_finalizada
 
 
 func _material_atual_concluido() -> bool:
