@@ -24,16 +24,32 @@ Depois dos 3 vidros, Elias volta ao Velho para finalizar a missão.
 ## Turnos
 
 - Elias e o lixo atacam uma vez cada.
-- Cada ataque demora **no mínimo 3 segundos** para ser concluído.
-- Durante esses 3 segundos os botões de ataque ficam sem efeito porque não é o turno do jogador.
+- Cada ataque tem **2 segundos de preparação** antes de causar dano.
+- Durante a preparação e o contra-ataque os botões de ataque ficam sem efeito porque não é o turno do jogador.
 - Se o jogador selecionar o material correto, Elias causa dano.
 - Se selecionar o material errado, o lixo prepara um ataque fatal e Elias perde.
 
 Para mudar o intervalo, altere em `battle_manager.gd`:
 
 ```gdscript
-const TEMPO_ENTRE_ATAQUES: float = 3.0
+const TEMPO_ENTRE_ATAQUES: float = 2.0
 ```
+
+## Críticos e hit kill
+
+Ao acertar o material, o ataque de Elias tem um único sorteio:
+
+| Resultado | Chance por ataque | Dano |
+| --- | --- | --- |
+| Normal | 75% | 34 |
+| Crítico | 20% | 68 (dobro do dano base) |
+| Hit kill | 5% | Toda a vida restante do lixo |
+
+Crítico e hit kill não se acumulam. Escolher o material errado continua provocando o ataque fatal do lixo, sem sorteio de bônus.
+
+O dano aparece acima do inimigo. Críticos ganham destaque dourado e hit kills, rosa, com uma animação de impacto mais forte e uma mensagem na HUD. O golpe final fica visível por 1 segundo antes da mensagem de coleta; o inimigo derrotado não contra-ataca.
+
+Para ajustar o balanceamento, altere `CHANCE_CRITICO`, `CHANCE_HIT_KILL` (porcentagens inteiras cuja soma deve ser no máximo 100) e `MULTIPLICADOR_CRITICO` em `battle_manager.gd`.
 
 ## Barras de vida
 

@@ -213,9 +213,26 @@ func marcar_concluido() -> void:
 		_label_interacao.visible = false
 
 
-func animar_dano() -> void:
+func animar_dano(dano: int = 0, destaque: String = "") -> void:
 	if concluido:
 		return
+
+	var cor_impacto := Color.WHITE
+	var escala_impacto := 1.25
+	if destaque == "CRÍTICO!":
+		cor_impacto = Color("ffd166")
+		escala_impacto = 1.45
+	elif destaque == "HIT KILL!":
+		cor_impacto = Color("ff718b")
+		escala_impacto = 1.65
+
+	if dano > 0:
+		_mostrar_dano_flutuante(dano, destaque, cor_impacto)
+
+	if is_instance_valid(_sprite):
+		_sprite.self_modulate = cor_impacto
+		var brilho := create_tween()
+		brilho.tween_property(_sprite, "self_modulate", Color.WHITE, 0.35)
 
 	var tween := create_tween()
 
@@ -225,7 +242,7 @@ func animar_dano() -> void:
 	tween.tween_property(
 		self,
 		"scale",
-		Vector2(1.25, 1.25),
+		Vector2.ONE * escala_impacto,
 		0.12
 	)
 
@@ -235,3 +252,27 @@ func animar_dano() -> void:
 		Vector2.ONE,
 		0.16
 	)
+
+
+func _mostrar_dano_flutuante(dano: int, destaque: String, cor_texto: Color) -> void:
+	var label := Label.new()
+	label.name = "DanoFlutuante"
+	label.text = "-%d" % dano
+	if not destaque.is_empty():
+		label.text = "%s\n-%d" % [destaque, dano]
+	label.position = Vector2(-120, -64)
+	label.size = Vector2(240, 56)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.z_index = 101
+	label.add_theme_font_size_override("font_size", 16 if destaque.is_empty() else 20)
+	label.add_theme_color_override("font_color", cor_texto)
+	label.add_theme_color_override("font_outline_color", Color("202020"))
+	label.add_theme_constant_override("outline_size", 5)
+	add_child(label)
+
+	var tween := label.create_tween()
+	tween.set_parallel(true)
+	tween.tween_property(label, "position:y", -94.0, 0.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.tween_property(label, "modulate:a", 0.0, 0.35).set_delay(0.55)
+	tween.chain().tween_callback(label.queue_free)

@@ -25,8 +25,14 @@ const VIDA_MAX_ELIAS: int = 100
 const VIDA_MAX_LIXO: int = 100
 const DANO_ELIAS: int = 34
 const DANO_LIXO: int = 30
+const CHANCE_CRITICO: int = 20
+const CHANCE_HIT_KILL: int = 5
+const MULTIPLICADOR_CRITICO: int = 2
 const TEMPO_ENTRE_ATAQUES: float = 2.0
+const TEMPO_GOLPE_FINAL: float = 1.0
 const COR_MARCADOR: Color = Color("d8aa3d")
+
+enum TipoAtaque { NORMAL, CRITICO, HIT_KILL }
 
 const TIPOS: Array[String] = [
 	"Eletrônico",
@@ -398,25 +404,57 @@ func _on_tipo_lixo_selecionado(tipo: String, _numero: int) -> void:
 	if not _batalha_ativa or not is_instance_valid(_ponto_atual):
 		return
 
-	_vida_lixo = maxi(0, _vida_lixo - DANO_ELIAS)
+	var tipo_ataque := _sortear_tipo_ataque()
+	var dano := DANO_ELIAS
+	var destaque := ""
+
+	match tipo_ataque:
+		TipoAtaque.CRITICO:
+			dano *= MULTIPLICADOR_CRITICO
+			destaque = "CRÍTICO!"
+		TipoAtaque.HIT_KILL:
+			dano = _vida_lixo
+			destaque = "HIT KILL!"
+
+	_vida_lixo = maxi(0, _vida_lixo - dano)
+	var mensagem_ataque := "Elias causou %d de dano!" % dano
+	if not destaque.is_empty():
+		mensagem_ataque = "%s %d de dano!" % [destaque, dano]
 
 	# Som do ataque do Elias.
 	if is_instance_valid(som_ataque):
 		som_ataque.play()
 
 	_ponto_atual.call("atualizar_barra_vida", _vida_lixo)
-	_ponto_atual.call("animar_dano")
+	_ponto_atual.call("animar_dano", dano, destaque)
 
 	if _vida_lixo <= 0:
-		HUD.mudar_texto("Ataque certeiro! O lixo foi derrotado.")
+		HUD.mudar_texto("%s O lixo foi derrotado." % mensagem_ataque)
+
+		# Mantém o resultado visível antes de esconder o lixo e mostrar a coleta.
+		await get_tree().create_timer(TEMPO_GOLPE_FINAL).timeout
+
+		if meu_token != _token_turno or not _batalha_ativa:
+			return
+
 		_vencer_batalha()
 		return
 
 	HUD.mudar_texto(
-		"Ataque concluído. Agora o lixo prepara o contra-ataque..."
+		"%s O lixo vai contra-atacar..." % mensagem_ataque
 	)
 
 	_atacar_elias(false)
+
+
+func _sortear_tipo_ataque() -> TipoAtaque:
+	# Um único sorteio: 5% hit kill, 20% crítico e 75% normal.
+	var sorteio := randi_range(1, 100)
+	if sorteio <= CHANCE_HIT_KILL:
+		return TipoAtaque.HIT_KILL
+	if sorteio <= CHANCE_HIT_KILL + CHANCE_CRITICO:
+		return TipoAtaque.CRITICO
+	return TipoAtaque.NORMAL
 
 
 func _atacar_elias(ataque_letal: bool) -> void:
