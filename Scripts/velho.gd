@@ -1,5 +1,8 @@
 extends CharacterBody2D
 
+var _entrega_pendente := ""
+var _mostrando_cidade := false
+
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 const DISTANCIA_INTERACAO: float = 155.0
@@ -150,7 +153,7 @@ func play_idle() -> void:
 
 
 func iniciar_dialogo() -> void:
-	if falando or not is_instance_valid(player) or HUD.batalha_esta_ativa():
+	if _mostrando_cidade or falando or not is_instance_valid(player) or HUD.batalha_esta_ativa():
 		return
 
 	if not is_instance_valid(battle_manager):
@@ -346,11 +349,13 @@ func _executar_evento_da_fala() -> void:
 			if _tipo_para_desbloquear != "":
 				var novo_indice := TIPOS_PROGRESSAO.find(_tipo_para_desbloquear)
 				if novo_indice != -1:
+					_entrega_pendente = TIPOS_PROGRESSAO[_indice_poder_atual]
 					_indice_poder_atual = novo_indice
 				HUD.ativar_tipo(_tipo_para_desbloquear)
 				HUD.selecionar_tipo(_tipo_para_desbloquear)
 				HUD.mudar_texto("Missão: colete os %s e volte ao Velho em 100%%!" % _nome_coleta(_tipo_para_desbloquear))
 		"concluir_missao":
+			_entrega_pendente = TIPOS_PROGRESSAO[_indice_poder_atual]
 			_missao_finalizada = true
 			HUD.mudar_texto("Missão concluída: toda a cidade foi limpa!")
 
@@ -363,6 +368,13 @@ func encerrar_dialogo() -> void:
 	falando = false
 	fala_completa = false
 	HUD.esconder_dialogo()
+	if not _entrega_pendente.is_empty():
+		_mostrando_cidade = true
+		HUD.desativar_hud()
+		await $"../Cidade".mostrar_limpeza(_entrega_pendente)
+		_entrega_pendente = ""
+		_mostrando_cidade = false
+		HUD.ativar_hud()
 	HUD.set_dialogo_ativo(false)
 
 	if _missao_finalizada:

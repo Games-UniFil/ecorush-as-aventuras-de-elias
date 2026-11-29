@@ -21,9 +21,14 @@
 [ext_resource type="AudioStream" uid="uid://p3j6qv4ajjj7" path="res://Sounds/SomPapelao.mp3" id="17_0wxe4"]
 [ext_resource type="AudioStream" uid="uid://luynpmbtjjkp" path="res://Sounds/EcoRush_Musica_Batalha.wav" id="19_5vw1r"]
 
+[ext_resource type="Script" path="res://Scripts/cidade.gd" id="cidade"]
+
 [node name="EcoRush" type="Node2D" unique_id=2125932469]
 
 [node name="LevelRush" parent="." unique_id=997916943 instance=ExtResource("1_gi1jd")]
+
+[node name="Cidade" type="Node2D" parent="."]
+script = ExtResource("cidade")
 
 [node name="Player" parent="." unique_id=165030233 instance=ExtResource("4_etgtm")]
 position = Vector2(4677, 874)
