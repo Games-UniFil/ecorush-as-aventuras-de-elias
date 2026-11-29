@@ -144,6 +144,8 @@ const PONTOS_BATALHA: Array[Dictionary] = [
 ]
 
 var player: CharacterBody2D = null
+@onready var _velho = get_node_or_null("../Velho")
+var _seta := Polygon2D.new()
 var _pontos: Array[Node2D] = []
 var _ponto_proximo: Node2D = null
 var _ponto_atual: Node2D = null
@@ -167,6 +169,16 @@ var _coletas: Dictionary = {
 
 
 func _ready() -> void:
+	_seta.polygon = PackedVector2Array([Vector2(11, 0), Vector2(-8, 8), Vector2(-4, 0), Vector2(-8, -8)])
+	_seta.color = Color("252525")
+	_seta.z_index = 102
+	_seta.hide()
+	add_child(_seta)
+	var preenchimento := Polygon2D.new()
+	preenchimento.polygon = _seta.polygon
+	preenchimento.scale = Vector2.ONE * 0.68
+	preenchimento.color = Color("ffda65")
+	_seta.add_child(preenchimento)
 	_criar_pontos()
 	call_deferred("_buscar_player")
 
@@ -182,6 +194,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
+	_seta.hide()
 	if not is_instance_valid(player):
 		_buscar_player()
 		return
@@ -191,10 +204,39 @@ func _process(_delta: float) -> void:
 		return
 
 	_atualizar_ponto_proximo()
+	_atualizar_guia()
 
 	if _hud_aberta_por_ponto_bloqueado and _ponto_proximo == null:
 		HUD.desativar_hud()
 		_hud_aberta_por_ponto_bloqueado = false
+
+
+func _atualizar_guia() -> void:
+	if not is_instance_valid(_velho) or _velho.missao_finalizada():
+		return
+	var origem := _posicao_visual_player()
+	var material: String = _velho.material_da_missao()
+	var alvo: Node2D = null
+	var menor_distancia := INF
+	for ponto in _pontos:
+		if ponto.get("concluido") or ponto.get("tipo_lixo") != material:
+			continue
+		var distancia := origem.distance_squared_to(ponto.global_position)
+		if distancia < menor_distancia:
+			menor_distancia = distancia
+			alvo = ponto
+
+	if alvo == null:
+		alvo = _velho.animated_sprite
+		if origem.distance_to(alvo.global_position) <= _velho.DISTANCIA_INTERACAO:
+			return
+	elif alvo == _ponto_proximo:
+		return
+
+	var direcao := origem.direction_to(alvo.global_position)
+	_seta.global_position = origem + direcao * 43.0
+	_seta.global_rotation = direcao.angle()
+	_seta.show()
 
 
 func _input(event: InputEvent) -> void:
