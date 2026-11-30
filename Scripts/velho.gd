@@ -257,16 +257,20 @@ func _criar_dialogo_final() -> Array[Dictionary]:
 	})
 	dialogo.append({
 		"falante": "VELHO",
-		"texto": "Incrível, Elias. Você devolveu todas as coletas e limpou cada tipo de lixo da cidade."
+		"texto": "Ouviu isso? É Lorde Lixus, o prefeito de Faxilândia. Aquela montanha de lixo vivo é o corpo dele!"
 	})
 	dialogo.append({
 		"falante": "VELHO",
-		"texto": "A cidade está limpa outra vez. Sua missão está concluída!",
+		"texto": "Quanto mais lixo na cidade, mais forte ele fica. Com as ruas limpas, só restam as seis camadas do corpo dele.",
 		"evento": "concluir_missao"
 	})
 	dialogo.append({
+		"falante": "LORDE LIXUS",
+		"texto": "Vocês limparam a minha cidade? Vou soterrar Faxilândia e transformar o mundo inteiro numa montanha de resíduos!"
+	})
+	dialogo.append({
 		"falante": "ELIAS",
-		"texto": "Missão cumprida!"
+		"texto": "Então vou separar essas camadas, uma por uma."
 	})
 	return dialogo
 
@@ -378,7 +382,7 @@ func encerrar_dialogo() -> void:
 	HUD.set_dialogo_ativo(false)
 
 	if _missao_finalizada:
-		get_tree().change_scene_to_file("res://hud/vitoria.tscn")
+		get_tree().change_scene_to_file("res://battle/lorde_lixus.tscn")
 		return
 
 	if _dialogo_eh_missao:

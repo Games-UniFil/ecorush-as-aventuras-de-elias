@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 94" width="100" height="94" shape-rendering="crispEdges">
+<!-- Silhueta de sacos empilhados, pneus e sucata. -->
+<path fill="#262630" d="M5 85V74h4V60h6V47h7V35h8V25h7V15h23v5h10v14h8v8h8v12h5v16h6v17H81v4H63v-5H42v6H19v-6z"/>
+<path fill="#475044" d="M10 80V65h8V50h11V38h10V24h20v7h9v8h9v12h8v17h7v14H73v5H61v-6H41v7H24v-8z"/>
+<path fill="#596449" d="M17 65V53h14V42h12V29h16v12h11v13H54v10H36v9H18z"/>
+<path fill="#323938" d="M11 76h13v-8h9v10h-4v7H11zm52-12h12v-9h10v14h6v11H70v-7h-7z"/>
+<!-- Tampa amassada, latas, papel e garrafas presos ao corpo. -->
+<path fill="#858c85" d="M16 55l8-11 10 3 3 7-8 7-11 1z"/><path fill="#c1c4af" d="M19 54l7-7 5 1-6 7z"/>
+<path fill="#789f96" d="M75 42l5-7 3 2-4 8 2 3-5 8-7-4z"/>
+<path fill="#dad1b1" d="M29 67l11-5 5 7-9 8z"/><path stroke="#757268" d="M33 68l6-2m-4 5 6-3"/>
+<path fill="#97604f" d="M12 71l7-4 4 7-8 4zm60 4 7-6 6 6-7 6z"/>
+<path fill="#363540" d="M64 36h9l5 5v7l-6 4h-8l-5-5v-6z"/><path fill="#77836e" d="M65 41h7v6h-7z"/>
+<!-- Cartola, olhos e faixa do prefeito. -->
+<path fill="#302b39" d="M34 17h5V5h21v12h7v5H34z"/><path fill="#545064" d="M41 6h5v9h-5z"/><path fill="#af854c" d="M39 14h21v4H39z"/>
+<path fill="#25252c" d="M38 32l10 3v5H38zm16 2 10-4v8H54zM43 44h17l-4 6H46z"/>
+<path fill="#f5c65b" d="M40 35l6 2v2h-6zm16 1 6-3v4l-6 2z"/><path fill="#ccc3a3" d="M46 44h4v3h-4zm8 0h3v3h-3z"/>
+<path fill="#bd994f" d="M31 40l5-4 35 37-5 5z"/><path fill="#7e4258" d="M32 40l3-3 35 37-3 2z"/>
+<path fill="#f5c864" d="M60 63h6v2h3v6h-3v2h-6v-2h-2v-6h2z"/><path fill="#885f44" d="M61 66h5v4h-5z"/>
+</svg>

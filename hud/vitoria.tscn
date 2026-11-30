@@ -37,7 +37,7 @@ text = "Vitória!"
 horizontal_alignment = 1
 
 [node name="Resumo" type="Label" parent="Centro/Mensagem"]
-text = "Graças a Elias, a cidade está limpa outra vez."
+text = "Lorde Lixus foi derrotado. Faxilândia está limpa outra vez!"
 horizontal_alignment = 1
 
 [node name="Menu" type="Button" parent="Centro/Mensagem"]
