@@ -12,7 +12,7 @@
 [ext_resource type="AudioStream" uid="uid://cles0l55r5oin" path="res://Sounds/Musica.mp3" id="10_fk81q"]
 
 [sub_resource type="GDScript" id="GDScript_2ot7e"]
-script/source = "extends Node2D
+script/source = "extends Control
 
 @onready var som_click: AudioStreamPlayer = $SomClick
 
@@ -43,60 +43,72 @@ func _on_fade_timer_timeout() -> void:
 		get_tree().change_scene_to_file(\"res://options.tscn\")
 "
 
-[node name="MenuMain" type="Node2D" unique_id=698338427]
+[node name="MenuMain" type="Control" unique_id=698338427]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = SubResource("GDScript_2ot7e")
 
-[node name="ButtonManager" type="Control" parent="." unique_id=1844660718]
-layout_mode = 3
-anchors_preset = 0
-offset_left = 177.0
-offset_top = 136.0
-offset_right = 217.0
-offset_bottom = 176.0
-
-[node name="Background" type="Sprite2D" parent="ButtonManager" unique_id=1781242036]
-position = Vector2(435, 243)
-scale = Vector2(1.6199753, 1.6737515)
-texture = ExtResource("1_u2d4o")
-
-[node name="Start" type="TextureButton" parent="ButtonManager" unique_id=739357453]
+[node name="Background" type="TextureRect" parent="." unique_id=1781242036]
 layout_mode = 1
-anchors_preset = -1
-anchor_left = -4.477
-anchor_top = -3.2970002
-anchor_right = -4.477
-anchor_bottom = -3.2970002
-offset_left = 368.08002
-offset_top = 185.88
-offset_right = 1648.0801
-offset_bottom = 612.88
-scale = Vector2(0.3, 0.3)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_u2d4o")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ButtonManager" type="AspectRatioContainer" parent="." unique_id=1844660718]
+layout_mode = 1
+anchor_left = 0.2
+anchor_top = 0.25
+anchor_right = 0.8
+anchor_bottom = 0.75
+grow_horizontal = 2
+grow_vertical = 2
+ratio = 1.435
+stretch_mode = 2
+
+[node name="Buttons" type="VBoxContainer" parent="ButtonManager"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Start" type="TextureButton" parent="ButtonManager/Buttons" unique_id=739357453]
+layout_mode = 2
+size_flags_vertical = 3
 texture_normal = ExtResource("2_2ot7e")
 texture_pressed = ExtResource("3_cnlbs")
 texture_hover = ExtResource("3_2ot7e")
+ignore_texture_size = true
+stretch_mode = 5
 
-[node name="Options" type="TextureButton" parent="ButtonManager" unique_id=666539800]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = -4.4160004
-anchor_top = -3.3580003
-anchor_right = -4.4160004
-anchor_bottom = -3.3580003
-offset_left = 367.64
-offset_top = 324.32
-offset_right = 1647.64
-offset_bottom = 751.32
-scale = Vector2(0.3, 0.3)
+[node name="Options" type="TextureButton" parent="ButtonManager/Buttons" unique_id=666539800]
+layout_mode = 2
+size_flags_vertical = 3
 texture_normal = ExtResource("4_ja77e")
 texture_pressed = ExtResource("5_u2d4o")
 texture_hover = ExtResource("6_pqpoy")
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="ColorRect" parent="." unique_id=91006557 instance=ExtResource("8_pqpoy")]
 visible = false
-offset_left = -769.03467
-offset_top = -423.0
-offset_right = 2111.6519
-offset_bottom = 1206.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Fade_timer" type="Timer" parent="ColorRect" unique_id=1913619681]
 
@@ -109,6 +121,6 @@ pitch_scale = 3.8
 stream = ExtResource("10_fk81q")
 volume_db = -25.0
 
-[connection signal="pressed" from="ButtonManager/Start" to="." method="_on_start_pressed"]
-[connection signal="pressed" from="ButtonManager/Options" to="." method="_on_options_pressed"]
+[connection signal="pressed" from="ButtonManager/Buttons/Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="ButtonManager/Buttons/Options" to="." method="_on_options_pressed"]
 [connection signal="timeout" from="ColorRect/Fade_timer" to="." method="_on_fade_timer_timeout"]

@@ -29,36 +29,72 @@ stream = ExtResource("2_w5qgn")
 volume_db = -25.544
 autoplay = true
 
-[node name="Background" type="Sprite2D" parent="." unique_id=1837488075]
-position = Vector2(579, 337)
-texture = ExtResource("1_se8ut")
-
-[node name="Options" type="Sprite2D" parent="." unique_id=1510057959]
-position = Vector2(565, 325)
-scale = Vector2(0.427256, 0.427256)
-texture = ExtResource("2_ao2gm")
-
-[node name="TextureButton" type="TextureButton" parent="." unique_id=109768787]
+[node name="Background" type="TextureRect" parent="." unique_id=1837488075]
 layout_mode = 1
-anchors_preset = -1
-offset_left = 440.99997
-offset_top = 432.0
-offset_right = 1721.0
-offset_bottom = 859.0
-scale = Vector2(0.195, 0.195)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("1_se8ut")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Content" type="AspectRatioContainer" parent="."]
+layout_mode = 1
+anchor_left = 0.05
+anchor_top = 0.05
+anchor_right = 0.95
+anchor_bottom = 0.95
+grow_horizontal = 2
+grow_vertical = 2
+ratio = 1.3333333333333333
+stretch_mode = 2
+
+[node name="Panel" type="Control" parent="Content"]
+layout_mode = 2
+
+[node name="Options" type="TextureRect" parent="Content/Panel" unique_id=1510057959]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("2_ao2gm")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureButton" type="TextureButton" parent="Content/Panel" unique_id=109768787]
+layout_mode = 1
+anchor_left = 0.3
+anchor_top = 0.75
+anchor_right = 0.7
+anchor_bottom = 0.94
+grow_horizontal = 2
+grow_vertical = 2
 texture_normal = ExtResource("4_kls10")
 texture_pressed = ExtResource("5_0kfld")
 texture_hover = ExtResource("6_w5qgn")
+ignore_texture_size = true
+stretch_mode = 5
 
 [node name="ColorRect" parent="." unique_id=91006557 instance=ExtResource("7_0kfld")]
 visible = false
-layout_mode = 0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 offset_left = 0.0
 offset_top = 0.0
-offset_right = 1275.0
-offset_bottom = 721.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Fade_timer" type="Timer" parent="ColorRect" unique_id=846125412]
 
-[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]
+[connection signal="pressed" from="Content/Panel/TextureButton" to="." method="_on_texture_button_pressed"]
 [connection signal="timeout" from="ColorRect/Fade_timer" to="." method="_on_timer_timeout"]
